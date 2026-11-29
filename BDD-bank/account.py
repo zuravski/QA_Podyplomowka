@@ -1,11 +1,16 @@
 class InsufficientFunds(Exception):
-    """Raised when an account has insufficient funds for a transaction."""
     pass
 
+
 class Account:
-    def __init__(self, balance):
+    def __init__(self, balance=0):
         self.balance = balance
 
     def withdraw(self, amount):
-        self.balance -= amount
+        if amount <= 0:
+            raise ValueError("Amount must be positive")
 
+        if amount > self.balance:
+            raise InsufficientFunds("Insufficient funds")
+
+        self.balance -= amount
